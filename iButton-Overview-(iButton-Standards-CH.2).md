@@ -14,3 +14,18 @@ The 48–bit (6–byte) serial number can represent any decimal number up to 2.8
 ### A. MicroCans
 **A.2. DS1991 MultiKey iButton**  
 Like the DS1990A, the DS1991 incorporates a serial number with family code and CRC. To this it adds a 64–byte nonvolatile scratchpad RAM, and three independent password–secured nonvolatile RAM areas of 48 bytes each, called subkeys. For every secured RAM area there is also a public identification field of eight bytes. Figure 2–3 illustrates the internal organization of the device.The DS1991 is designed as a high security electronic key that allows access to different applications with only one device. In fact, each of the three keys can be regarded as a protected application file. The ID field contains the file name, and the secured RAM houses the access code. Thus several persons can use the same access code although they carry different samples of the DS1991. The DS1991 is tamper–proof. If the wrong password is used to read data, the device will output random numbers. If a new password is programmed, all data in the subkey data field is automatically erased. Although direct write access is possible, the scratchpad should be used as intermediate storage to verify data before it is copied to its final place. This ensures that garbled data is not accepted, even if the contact should break during communication. Depending on the application,the scratchpad alternatively can be used as unprotected, general–purpose read/write memory.
+
+**iButton DEVICES** Table 2-1
+| Device Type | Family Code | Memory Bits | Protected Bits | RTC | Interval | Cycle |
+|-------------|-------------|-------------|----------------|-----|----------|-------|
+| DS1990A     | 0x01        | ---         | ---            | --- | ---      | ---   |
+| DS1991      | 0x02        | 512, NVRAM  | 3 * 384        | --- | ---      | ---   |
+| DS1992      | 0x08        |  1K, NVRAM  | ---            | --- | ---      | ---   |
+| DS1993      | 0x06        |  4K, NVRAM  | ---            | --- | ---      | ---   |
+| DS1994      | 0x04        |  4K, NVRAM  | ---            | yes | yes      | yes   |
+| DS1995      | 0x0A        | 16K, NVRAM  | ---            | --- | ---      | ---   |
+| DS1996      | 0x0C        | 64K, NVRAM  | ---            | --- | ---      | ---   |
+| DS1982      | 0x09        |  1K, EPROM  | ---            | --- | ---      | ---   |
+| DS1985      | 0x0B        | 16K, EPROM  | ---            | --- | ---      | ---   |
+| DS1986      | 0x0F        | 64K, EPROM  | ---            | --- | ---      | ---   |
+| DS1920      | 0x10        | 16, EEPROM  |           TEMPERATURE iButton           |
