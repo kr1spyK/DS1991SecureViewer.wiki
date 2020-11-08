@@ -41,27 +41,27 @@ com.dalsemi.onewire.container
 
 -   ### Constructor Summary
 
-| Constructor and Description                                                                                                                                                                               |
-|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-|  [OneWireContainer02()](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#onewirecontainer02)         Create an empty container.                                                |
-| OneWireContainer02(DSPortAdapter sourceAdapter,                   byte[] newAddress)         Create a container with a provided adapter object and the address of the iButton or 1-Wire device.           |
-| OneWireContainer02(DSPortAdapter sourceAdapter,                   long newAddress)         Create a container with a provided adapter object and the address of the iButton or 1-Wire device.             |
-| OneWireContainer02(DSPortAdapter sourceAdapter,                   java.lang.String newAddress)         Create a container with a provided adapter object and the address of the iButton or 1-Wire device. |
+| Constructor and Description |
+|-|
+|  [OneWireContainer02()](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#onewirecontainer02) Create an empty container.|
+| OneWireContainer02(`DSPortAdapter sourceAdapter, byte[] newAddress`) Create a container with a provided adapter object and the address of the iButton or 1-Wire device. |
+| OneWireContainer02(`DSPortAdapter sourceAdapter, long newAddress`) Create a container with a provided adapter object and the address of the iButton or 1-Wire device. |
+| OneWireContainer02(`DSPortAdapter sourceAdapter, java.lang.String newAddress`) Create a container with a provided adapter object and the address of the iButton or 1-Wire device. |
 
 -   ### Method Summary
 
 | Modifier and Type | Method and Description |
 |-|-|
-| void | copyScratchpad(int key,               byte[] passwd,               int blockNum)         Writes the data from the scratchpad to the specified block or blocks. |
-| java.lang.String | getAlternateNames()         Retrieves the alternate Maxim Integrated Products part numbers or names. |
-| java.lang.String | getDescription()         Retrieves a short description of the function of the 1-Wire device type. |
-| java.lang.String | getName()         Retrieves the Maxim Integrated Products part number of the 1-Wire device as a String. |
-| byte[] | readScratchpad()         Reads the entire scratchpad. |
-| void | readSubkey(byte[] data,           int key,           byte[] passwd)         Reads the subkey requested with the given key name and password. |
-| byte[] | readSubkey(int key,           byte[] passwd)         Reads the subkey requested with the given key name and password. |
-| void | writePassword(int key,              byte[] oldName,              byte[] newName,              byte[] newPasswd)         Writes a new identifier and password to the secure subkey iButton |
-| void | writeScratchpad(int addr,                byte[] data)         Writes the data to the scratchpad from the given address. |
-| void | writeSubkey(int key,            int addr,            byte[] passwd,            byte[] data)         Writes new data to the secure subkey |
+|`void`             | [copyScratchpad](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#copyscratchpad)(`int key, byte[] passwd, int blockNum`) Writes the data from the scratchpad to the specified block or blocks.|
+|`java.lang.String` | [getAlternateNames](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#getalternatenames)() Retrieves the alternate Maxim Integrated Products part numbers or names. |
+|`java.lang.String` | [getDescription](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#getdescription)() Retrieves a short description of the function of the 1-Wire device type. |
+|`java.lang.String` | [getName](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#getname)() Retrieves the Maxim Integrated Products part number of the 1-Wire device as a String. |
+|`byte[]`           | [readScratchpad](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#readscratchpad)() Reads the entire scratchpad. |
+|`void`             | [readSubkey](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#readsubkey-1)(`byte[] data, int key, byte[] passwd`) Reads the subkey requested with the given key name and password. |
+|`byte[]`           | [readSubkey](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#readsubkey)(`int key, byte[] passwd`) Reads the subkey requested with the given key name and password. |
+|`void`             | [writePassword](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#writepassword)(`int key, byte[] oldName, byte[] newName, byte[] newPasswd`) Writes a new identifier and password to the secure subkey iButton |
+|`void`             | [writeScratchpad](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#writescratchpad)(`int addr, byte[] data`) Writes the data to the scratchpad from the given address. |
+|`void`             | [writeSubkey](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#writesubkey)(`int key, int addr, byte[] passwd, byte[] data`) Writes new data to the secure subkey |
 
 -  ### Methods inherited from class com.dalsemi.onewire.container.OneWireContainer
 
