@@ -33,7 +33,6 @@ Every copy cycle requires a Reset Pulse and a ROM command to be executed before 
  | read SubKey      | 0x66     | SubKey/any value 0x10 to 0x3F | of         |
  | write SubKey     | 0x99     | SubKey/  "   "   0x10 to 0x3F | 2nd byte   |
  | write password   | 0x5A     | SubKey/  0  0  0  0  0  0     |            |
-NOTE: Valid SubKey numbers are 0, 1, 2
 
  **BLOCK SELECTOR CODES OF THE DS1991** Table 6-2
  | Block num | Address Range | (LSByte) Codes (MSByte) |
