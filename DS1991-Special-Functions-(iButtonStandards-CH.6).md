@@ -1,17 +1,17 @@
-# iButton Standards - Ch.6 Special Functions
+**iButton Standards - Ch.6 Special Functions**
 ---
 ## II. ROM/NV-RAM Devices
-## B. DS1991 MultiKey iButton
-### B.1. Overview
+### B. DS1991 MultiKey iButton
+**B.1. Overview**  
 By design, the DS1991 does not supply data directly like other iButton Memories so that information can be kept secret. In addition to the ROM, the DS1991 incorporates a
 64–byte NV RAM scratchpad and three password–protected memory pages, called Subkeys. This makes the DS1991 differ from other iButton Memories at the Transport layer and higher. Instead, the DS1991 has a hardware file system implemented in the device: each subkey can be used as an independent file, starting with a file name, followed by the password and 48 bytes of protected NV RAM.  
-According to its intended application, the DS1991 supports a different command set at the Transport layer. Some of the commands are the same as with other Memory iButtons, but binary codes and addressing are different. The DS1991 supports the scratchpad commands: Write Scratchpad, Read Scratchpad, Copy Scratchpad; the memory commands: Read Subkey, Write Subkey and the command Write Password.
-### B.2. Scratchpad
-The scratchpad can be used, as with other Memory iButtons, as intermediate storage before data is transferred to the final memory. Unlike other Memory iButtons, the DS1991 allows the user to select blocks of eight bytes or the complete scratchpad to be copied. Copying with the DS1991 means that the copied section of the scratchpad will be cleared to 0’s after copying is finished.
-### B.3. Memory
+According to its intended application, the DS1991 supports a different command set at the Transport layer. Some of the commands are the same as with other Memory iButtons, but binary codes and addressing are different. The DS1991 supports the scratchpad commands: Write Scratchpad, Read Scratchpad, Copy Scratchpad; the memory commands: Read Subkey, Write Subkey and the command Write Password.  
+**B.2. Scratchpad**  
+The scratchpad can be used, as with other Memory iButtons, as intermediate storage before data is transferred to the final memory. Unlike other Memory iButtons, the DS1991 allows the user to select blocks of eight bytes or the complete scratchpad to be copied. Copying with the DS1991 means that the copied section of the scratchpad will be cleared to 0’s after copying is finished.  
+**B.3. Memory**  
 Instead of memory pages, the DS1991 contains three subkeys. A subkey is very similar to a memory page. The first eight bytes of a subkey contain the identifier that can be used as the file name of the stored data. The identifier is available for public reading with the Read Subkey command. The next eight bytes store the password, which is write–only. The remaining 48 bytes of a subkey are the password–secured memory. These locations can only be accessed if the password is known. Unlike other Memory iButtons, the DS1991 allows direct writing to the subkey.  
 The command: Write Subkey has a relatively high potential of transferring data incorrectly if the electrical contact is poor. Therefore, it is recommended in touch applications to use the scratchpad as intermediate storage for verifying before the Copy Scratchpad command transfers the data. Although the password and the identifier can be redefined using the scratchpad, there is a special command to write directly both password and identifier.  
-This command, called Write Password, is essential to initialize a subkey, since the Copy Scratchpad command requires knowledge of the current password to write a new one. Directly writing the password of a subkey clears the identifier, the current password, and the contents of the protected memory to 0s. Copying the new password from the scratchpad does not clear the identifier or the protected memory.
+This command, called Write Password, is essential to initialize a subkey, since the Copy Scratchpad command requires knowledge of the current password to write a new one. Directly writing the password of a subkey clears the identifier, the current password, and the contents of the protected memory to 0s. Copying the new password from the scratchpad does not clear the identifier or the protected memory.  
 ### B.4. Data Transfer
 Flow charts of the commands implemented in the DS1991 at the Transport layer are shown in _Figures_ 6–1 and 6–2. Before the DS1991 reaches the Transport layer, a reset and one ROM command have to be executed. Like the other iButtons, the DS1991 accepts only one data transfer command every time the Transport layer is reached. The binary structure of DS1991 data transfer commands is different from other iButtons.  
 **Every DS1991 command consists of three bytes**.  
@@ -23,7 +23,7 @@ The subkey data format may include a preceding length byte and a following inver
 Block Selector codes (_Table_ 6–2) are 8–byte binary numbers. This highly redundant coding was chosen to avoid inadvertent modification of subkey data. The Block Selector code is sent starting at the least significant byte with the least significant bit. If several but not all blocks have to be copied, first the scratchpad can be filled with the new data and then the Copy Scratchpad command with the appropriate Block Selector code must be sent.  
 Every copy cycle requires a Reset Pulse and a ROM command to be executed before the new Copy command can be issued by the master. Therefore,it can be more economical to load the complete scratchpad with data and to copy it in one stroke to the subkey, even if some of the blocks remain effectively unchanged. Every access to the password–protected memory requires sending the 8–byte password. For the DS1991, the password is always eight bytes; every bit is significant. All commands shown in _Figure_ 6–2 include reading the subkey’s identifier before the master has to send the password. As with the password, for the DS1991 the length of the identifier is always eight bytes. The DS1991 will count the time slots to decide if it has to listen or to answer. Therefore, it is important to always read all of the bits of the identifier.
 
- **DS1991 COMMAND STRUCTURE** Table 6-1
+ ### DS1991 COMMAND STRUCTURE Table 6-1
  |     Command      | 1st byte |           2nd byte            |  3rd byte  |
  |------------------|----------|-------------------------------|------------|
  |                  |          | b7 b6 / b5 b4 b3 b2 b1 b0     |            |
@@ -47,5 +47,5 @@ Every copy cycle requires a Reset Pulse and a ROM command to be executed before 
  | 6         | 0x30 to 0x37  | 65 65 B3 9D 64 6E 96 B3 |
  | 7         | 0x38 to 0x3F  | 65 65 4C 62 9B 91 96 B3 |
 
-### B.5. Initialization
+**B.5. Initialization**  
 If new DS1991s need to be initialized, the password actually stored is always unknown. In this situation, only the command Write Password starts the devices’ preparation for the application. Although the flow chart for this command looks very similar to Write Subkey, it differs in one very important point: the public readable identifier is compared to allow access, not the password. That is,instead of the unknown password, the master has to transmit exactly the subkey’s identifier that it has just read from the device. **Writing the password will automatically erase the data of the subkey. The command Write Password also writes a new identifier for the subkey.** As soon as the new identifier (eight bytes) and the pass-word (eight bytes) have safely arrived in the device, further changes of identifier and password should recopied from the scratchpad.
