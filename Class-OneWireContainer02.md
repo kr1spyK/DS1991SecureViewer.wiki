@@ -39,109 +39,37 @@ com.dalsemi.onewire.container
 >     Author:  
 >     DS,GH
 
--   -   ### Constructor Summary
+-   ### Constructor Summary
 
-        <table>
-        <caption>Constructors </caption>
-        <col width="100%" />
-        <thead>
-        <tr class="header">
-        <th align="left">Constructor and Description</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr class="odd">
-        <td align="left"><code>OneWireContainer02()</code>
-        Create an empty container.</td>
-        </tr>
-        <tr class="even">
-        <td align="left"><code>OneWireContainer02(DSPortAdapter sourceAdapter,                   byte[] newAddress)</code>
-        Create a container with a provided adapter object and the address of the iButton or 1-Wire device.</td>
-        </tr>
-        <tr class="odd">
-        <td align="left"><code>OneWireContainer02(DSPortAdapter sourceAdapter,                   long newAddress)</code>
-        Create a container with a provided adapter object and the address of the iButton or 1-Wire device.</td>
-        </tr>
-        <tr class="even">
-        <td align="left"><code>OneWireContainer02(DSPortAdapter sourceAdapter,                   java.lang.String newAddress)</code>
-        Create a container with a provided adapter object and the address of the iButton or 1-Wire device.</td>
-        </tr>
-        </tbody>
-        </table>
+| Constructor and Description                                                                                                                                                                               |
+|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+|  [OneWireContainer02()](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#onewirecontainer02)         Create an empty container.                                                |
+| OneWireContainer02(DSPortAdapter sourceAdapter,                   byte[] newAddress)         Create a container with a provided adapter object and the address of the iButton or 1-Wire device.           |
+| OneWireContainer02(DSPortAdapter sourceAdapter,                   long newAddress)         Create a container with a provided adapter object and the address of the iButton or 1-Wire device.             |
+| OneWireContainer02(DSPortAdapter sourceAdapter,                   java.lang.String newAddress)         Create a container with a provided adapter object and the address of the iButton or 1-Wire device. |
 
-    -   ### Method Summary
+-   ### Method Summary
 
-        <table>
-        <caption>Methods </caption>
-        <col width="50%" />
-        <col width="50%" />
-        <thead>
-        <tr class="header">
-        <th align="left">Modifier and Type</th>
-        <th align="left">Method and Description</th>
-        </tr>
-        </thead>
-        <tbody>
-        <tr class="odd">
-        <td align="left"><code>void</code></td>
-        <td align="left"><code>copyScratchpad(int key,               byte[] passwd,               int blockNum)</code>
-        Writes the data from the scratchpad to the specified block or blocks.</td>
-        </tr>
-        <tr class="even">
-        <td align="left"><code>java.lang.String</code></td>
-        <td align="left"><code>getAlternateNames()</code>
-        Retrieves the alternate Maxim Integrated Products part numbers or names.</td>
-        </tr>
-        <tr class="odd">
-        <td align="left"><code>java.lang.String</code></td>
-        <td align="left"><code>getDescription()</code>
-        Retrieves a short description of the function of the 1-Wire device type.</td>
-        </tr>
-        <tr class="even">
-        <td align="left"><code>java.lang.String</code></td>
-        <td align="left"><code>getName()</code>
-        Retrieves the Maxim Integrated Products part number of the 1-Wire device as a <code>String</code>.</td>
-        </tr>
-        <tr class="odd">
-        <td align="left"><code>byte[]</code></td>
-        <td align="left"><code>readScratchpad()</code>
-        Reads the entire scratchpad.</td>
-        </tr>
-        <tr class="even">
-        <td align="left"><code>void</code></td>
-        <td align="left"><code>readSubkey(byte[] data,           int key,           byte[] passwd)</code>
-        Reads the subkey requested with the given key name and password.</td>
-        </tr>
-        <tr class="odd">
-        <td align="left"><code>byte[]</code></td>
-        <td align="left"><code>readSubkey(int key,           byte[] passwd)</code>
-        Reads the subkey requested with the given key name and password.</td>
-        </tr>
-        <tr class="even">
-        <td align="left"><code>void</code></td>
-        <td align="left"><code>writePassword(int key,              byte[] oldName,              byte[] newName,              byte[] newPasswd)</code>
-        Writes a new identifier and password to the secure subkey iButton</td>
-        </tr>
-        <tr class="odd">
-        <td align="left"><code>void</code></td>
-        <td align="left"><code>writeScratchpad(int addr,                byte[] data)</code>
-        Writes the data to the scratchpad from the given address.</td>
-        </tr>
-        <tr class="even">
-        <td align="left"><code>void</code></td>
-        <td align="left"><code>writeSubkey(int key,            int addr,            byte[] passwd,            byte[] data)</code>
-        Writes new data to the secure subkey</td>
-        </tr>
-        </tbody>
-        </table>
+| Modifier and Type | Method and Description |
+|-|-|
+| void | copyScratchpad(int key,               byte[] passwd,               int blockNum)         Writes the data from the scratchpad to the specified block or blocks. |
+| java.lang.String | getAlternateNames()         Retrieves the alternate Maxim Integrated Products part numbers or names. |
+| java.lang.String | getDescription()         Retrieves a short description of the function of the 1-Wire device type. |
+| java.lang.String | getName()         Retrieves the Maxim Integrated Products part number of the 1-Wire device as a String. |
+| byte[] | readScratchpad()         Reads the entire scratchpad. |
+| void | readSubkey(byte[] data,           int key,           byte[] passwd)         Reads the subkey requested with the given key name and password. |
+| byte[] | readSubkey(int key,           byte[] passwd)         Reads the subkey requested with the given key name and password. |
+| void | writePassword(int key,              byte[] oldName,              byte[] newName,              byte[] newPasswd)         Writes a new identifier and password to the secure subkey iButton |
+| void | writeScratchpad(int addr,                byte[] data)         Writes the data to the scratchpad from the given address. |
+| void | writeSubkey(int key,            int addr,            byte[] passwd,            byte[] data)         Writes new data to the secure subkey |
 
-        -   ### Methods inherited from class com.dalsemi.onewire.container.OneWireContainer
+-  ### Methods inherited from class com.dalsemi.onewire.container.OneWireContainer
 
-            `doSpeed, equals, getAdapter, getAddress, getAddressAsLong, getAddressAsString, getMaxSpeed, getMemoryBanks, hashCode, isAlarming, isPresent, setSpeed, setupContainer, setupContainer, setupContainer, toString`
+   `doSpeed, equals, getAdapter, getAddress, getAddressAsLong, getAddressAsString, getMaxSpeed, getMemoryBanks, hashCode, isAlarming, isPresent, setSpeed, setupContainer, setupContainer, setupContainer, toString`
 
-        -   ### Methods inherited from class java.lang.Object
+-   ### Methods inherited from class java.lang.Object
 
-            `getClass, notify, notifyAll, wait, wait, wait`
+    `getClass, notify, notifyAll, wait, wait, wait`
 
 -   -   ### Constructor Detail
 
