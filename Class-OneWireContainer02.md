@@ -1,52 +1,43 @@
 com.dalsemi.onewire.container
 ------------------------
 
--   java.lang.Object
--   -   [com.dalsemi.onewire.container.OneWireContainer](../../../../com/dalsemi/onewire/container/OneWireContainer.html "class in com.dalsemi.onewire.container")
-    -   -   com.dalsemi.onewire.container.OneWireContainer02
+- java.lang.Object
+- - com.dalsemi.onewire.container.OneWireContainer
+- - - com.dalsemi.onewire.container.OneWireContainer02
 
--   
+***
+    public class OneWireContainer02  
+    extends OneWireContainer
 
-    * * * * *
-
-        public class OneWireContainer02
-        extends OneWireContainer
-
-    1-Wire® container that encapsulates the functionality of the 1-Wire family type **02** (hex), Maxim Integrated Products part number: **DS1991, MultiKey**.
-
-    This iButton is primarily used as a minimal security read/write portable memory device.
-
-    Features
-    --------
-
-    -   Three 384 bit (48 bytes) password protected memory blocks
-    -   64 bit (8 byte) password per memory block
-    -   64 bit (8 byte) identification per memory block
-    -   Data integrity assured with strict read/write protocols
-    -   Operating temperature range from -40@htmlonly °C @endhtmlonly to +70@htmlonly °C @endhtmlonly
-    -   Over 10 years of data retention
-
-    Memory
-    ------
-
-    All memory is accessed through read/write routines, no `MemoryBank` classes are used.
-
-    Alternate Names
-    ---------------
-
-    -   DS1425 (Family 82)
-
-    DataSheets
-    ----------
-
-    [http://pdfserv.maxim-ic.com/arpdf/DS1991.pdf](http://pdfserv.maxim-ic.com/arpdf/DS1991.pdf)
-     [http://pdfserv.maxim-ic.com/arpdf/DS1425.pdf](http://pdfserv.maxim-ic.com/arpdf/DS1425.pdf)
-
-    Version:  
-    0.00, 28 Aug 2000
-
-    Author:  
-    DS,GH
+> 1-Wire® container that encapsulates the functionality of the 1-Wire family type **02** (hex), Maxim Integrated Products part number: **DS1991, MultiKey**.  
+>     This iButton is primarily used as a minimal security read/write portable memory device.
+>
+>     Features
+>     --------
+>     -   Three 384 bit (48 bytes) password protected memory blocks
+>     -   64 bit (8 byte) password per memory block
+>     -   64 bit (8 byte) identification per memory block
+>     -   Data integrity assured with strict read/write protocols
+>     -   Operating temperature range from -40°C to +70°C
+>     -   Over 10 years of data retention
+>
+>     Memory
+>     ------
+>     All memory is accessed through read/write routines, no `MemoryBank` classes are used.
+>
+>     Alternate Names
+>     ---------------
+>     -   DS1425 (Family 82)
+>
+>     DataSheets
+>     ----------
+>     http://pdfserv.maxim-ic.com/arpdf/DS1991.pdf
+>     http://pdfserv.maxim-ic.com/arpdf/DS1425.pdf
+>
+>     Version:  
+>     0.00, 28 Aug 2000
+>     Author:  
+>     DS,GH
 
 -   -   ### Constructor Summary
 
@@ -144,7 +135,7 @@ com.dalsemi.onewire.container
         </tbody>
         </table>
 
-        -   ### Methods inherited from class com.dalsemi.onewire.container.[OneWireContainer](../../../../com/dalsemi/onewire/container/OneWireContainer.html "class in com.dalsemi.onewire.container")
+        -   ### Methods inherited from class com.dalsemi.onewire.container.OneWireContainer
 
             `doSpeed, equals, getAdapter, getAddress, getAddressAsLong, getAddressAsString, getMaxSpeed, getMemoryBanks, hashCode, isAlarming, isPresent, setSpeed, setupContainer, setupContainer, setupContainer, toString`
 
@@ -163,7 +154,7 @@ com.dalsemi.onewire.container
             This is one of the methods to construct a container. The others are through creating a OneWireContainer with parameters.
 
             See Also:  
-            [`OneWireContainer02(DSPortAdapter,byte[])`](../../../../com/dalsemi/onewire/container/OneWireContainer02.html#OneWireContainer02(com.dalsemi.onewire.adapter.DSPortAdapter,%20byte[])), [`OneWireContainer02(DSPortAdapter,long)`](../../../../com/dalsemi/onewire/container/OneWireContainer02.html#OneWireContainer02(com.dalsemi.onewire.adapter.DSPortAdapter,%20long)), [`OneWireContainer02(DSPortAdapter,String)`](../../../../com/dalsemi/onewire/container/OneWireContainer02.html#OneWireContainer02(com.dalsemi.onewire.adapter.DSPortAdapter,%20java.lang.String)), [`OneWireContainer.setupContainer(DSPortAdapter,byte[])`](../../../../com/dalsemi/onewire/container/OneWireContainer.html#setupContainer(com.dalsemi.onewire.adapter.DSPortAdapter,%20byte[])), [`OneWireContainer.setupContainer(DSPortAdapter,long)`](../../../../com/dalsemi/onewire/container/OneWireContainer.html#setupContainer(com.dalsemi.onewire.adapter.DSPortAdapter,%20long)), [`OneWireContainer.setupContainer(DSPortAdapter,String)`](../../../../com/dalsemi/onewire/container/OneWireContainer.html#setupContainer(com.dalsemi.onewire.adapter.DSPortAdapter,%20java.lang.String))
+            `OneWireContainer02(DSPortAdapter,byte[])`, `OneWireContainer02(DSPortAdapter,long)`, `OneWireContainer02(DSPortAdapter,String)`, `OneWireContainer.setupContainer(DSPortAdapter,byte[])`, `OneWireContainer.setupContainer(DSPortAdapter,long)`, `OneWireContainer.setupContainer(DSPortAdapter,String)`
 
         -   #### OneWireContainer02
 
@@ -180,7 +171,7 @@ com.dalsemi.onewire.container
             `newAddress` - address of this 1-Wire device
 
             See Also:  
-            [`OneWireContainer02()`](../../../../com/dalsemi/onewire/container/OneWireContainer02.html#OneWireContainer02()), [`Address`](../../../../com/dalsemi/onewire/utils/Address.html "class in com.dalsemi.onewire.utils")
+            `OneWireContainer02()`, [`Address`](../../../../com/dalsemi/onewire/utils/Address.html "class in com.dalsemi.onewire.utils")
 
         -   #### OneWireContainer02
 
@@ -197,7 +188,7 @@ com.dalsemi.onewire.container
             `newAddress` - address of this 1-Wire device
 
             See Also:  
-            [`OneWireContainer02()`](../../../../com/dalsemi/onewire/container/OneWireContainer02.html#OneWireContainer02()), [`Address`](../../../../com/dalsemi/onewire/utils/Address.html "class in com.dalsemi.onewire.utils")
+            `OneWireContainer02()`, [`Address`](../../../../com/dalsemi/onewire/utils/Address.html "class in com.dalsemi.onewire.utils")
 
         -   #### OneWireContainer02
 
@@ -214,7 +205,7 @@ com.dalsemi.onewire.container
             `newAddress` - address of this 1-Wire device
 
             See Also:  
-            [`OneWireContainer02()`](../../../../com/dalsemi/onewire/container/OneWireContainer02.html#OneWireContainer02()), [`Address`](../../../../com/dalsemi/onewire/utils/Address.html "class in com.dalsemi.onewire.utils")
+            `OneWireContainer02()`, [`Address`](../../../../com/dalsemi/onewire/utils/Address.html "class in com.dalsemi.onewire.utils")
 
     -   ### Method Detail
 
