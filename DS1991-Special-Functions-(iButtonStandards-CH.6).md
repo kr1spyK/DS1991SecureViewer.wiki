@@ -24,28 +24,28 @@ Block Selector codes (_Table_ 6–2) are 8–byte binary numbers. This highly re
 Every copy cycle requires a Reset Pulse and a ROM command to be executed before the new Copy command can be issued by the master. Therefore,it can be more economical to load the complete scratchpad with data and to copy it in one stroke to the subkey, even if some of the blocks remain effectively unchanged. Every access to the password–protected memory requires sending the 8–byte password. For the DS1991, the password is always eight bytes; every bit is significant. All commands shown in _Figure_ 6–2 include reading the subkey’s identifier before the master has to send the password. As with the password, for the DS1991 the length of the identifier is always eight bytes. The DS1991 will count the time slots to decide if it has to listen or to answer. Therefore, it is important to always read all of the bits of the identifier.
 
  **DS1991 COMMAND STRUCTURE** Table 6-1
- |     Command      | 1st byte |          2nd byte           |  3rd byte  |
- |------------------|----------|-----------------------------|------------|
- |                  |          | b7 b6 / b5 b4 b3 b2 b1 b0   |            |
- | write scratchpad | 96H      |  1  1 / any value 00 to 3FH |            |
- | read scratchpad  | 69H      |  1  1 /   "   "   00 to 3FH | ones       |
- | copy scratchpad  | 3CH      | SubKey/ 0  0  0  0  0  0    | complement |
- | read SubKey      | 66H      | SubKey/any value 10H to 3FH | of         |
- | write SubKey     | 99H      | SubKey/  "   "   10H to 3FH | 2nd byte   |
- | write password   | 5AH      | SubKey/ 0  0  0  0  0  0    |            |
+ |     Command      | 1st byte |           2nd byte            |  3rd byte  |
+ |------------------|----------|-------------------------------|------------|
+ |                  |          | b7 b6 / b5 b4 b3 b2 b1 b0     |            |
+ | write scratchpad | 0x96     | 1  1 / any value 0x00 to 0x3F |            |
+ | read scratchpad  | 0x69     | 1  1 /   "   "   0x00 to 0x3F | ones       |
+ | copy scratchpad  | 0x3C     | SubKey/  0  0  0  0  0  0     | complement |
+ | read SubKey      | 0x66     | SubKey/any value 0x10 to 0x3F | of         |
+ | write SubKey     | 0x99     | SubKey/  "   "   0x10 to 0x3F | 2nd byte   |
+ | write password   | 0x5A     | SubKey/  0  0  0  0  0  0     |            |
 
  **BLOCK SELECTOR CODES OF THE DS1991** Table 6-2
  | Block num | Address Range | (LSByte) Codes (MSByte) |
  |-----------|---------------|-------------------------|
- | 0 to 7    | 00 to 3FH     | 56 56 7f 51 57 5D 5A 7F |
+ | 0 to 7    | 0x00 to 0x3F  | 56 56 7f 51 57 5D 5A 7F |
  | 0         | identifier    | 9A 9A B3 9D 64 6E 69 4C |
  | 1         | password      | 9A 9A 4C 62 9B 91 69 4C |
- | 2         | 10H to 17H    | 9A 65 B3 62 9B 6E 96 4C |
- | 3         | 18H to 1FH    | 6A 6A 43 6D 6B 61 66 43 |
- | 4         | 20H to 27H    | 95 95 BC 92 94 9E 99 BC |
- | 5         | 28H to 2FH    | 65 9A 4C 9D 64 91 69 B3 |
- | 6         | 30H to 37H    | 65 65 B3 9D 64 6E 96 B3 |
- | 7         | 38H to 3FH    | 65 65 4C 62 9B 91 96 B3 |
+ | 2         | 0x10 to 0x17  | 9A 65 B3 62 9B 6E 96 4C |
+ | 3         | 0x18 to 0x1F  | 6A 6A 43 6D 6B 61 66 43 |
+ | 4         | 0x20 to 0x27  | 95 95 BC 92 94 9E 99 BC |
+ | 5         | 0x28 to 0x2F  | 65 9A 4C 9D 64 91 69 B3 |
+ | 6         | 0x30 to 0x37  | 65 65 B3 9D 64 6E 96 B3 |
+ | 7         | 0x38 to 0x3F  | 65 65 4C 62 9B 91 96 B3 |
 
 ### B.5. Initialization
 If new DS1991s need to be initialized, the password actually stored is always unknown. In this situation, only the command Write Password starts the devices’ preparation for the application. Although the flow chart for this command looks very similar to Write Subkey, it differs in one very important point: the public readable identifier is compared to allow access, not the password. That is,instead of the unknown password, the master has to transmit exactly the subkey’s identifier that it has just read from the device. **Writing the password will automatically erase the data of the subkey. The command Write Password also writes a new identifier for the subkey.** As soon as the new identifier (eight bytes) and the pass-word (eight bytes) have safely arrived in the device, further changes of identifier and password should recopied from the scratchpad.
