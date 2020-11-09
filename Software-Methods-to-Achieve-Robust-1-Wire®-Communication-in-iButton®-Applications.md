@@ -94,3 +94,5 @@ The entire process is best explained by an example, such as a purchase at a vend
 13. Read updated page, compare to intended data. If data matches, dispense product; END (completed). If no match, go to 8). 
 
 This example assumes an iButton without special security features. The DS1963S has several write cycle counters that increment with every write access to an associated memory page. The counter value can be included in the encryption to create unique instances of the monetary value, e.g., to prevent replay attacks. As a side effect, the recovery from errors such as writing the same data twice is more complicated. Attempts to recover from a failed write must go back several steps so that the new counter value can be properly included in the encryption of the data. 
+
+Maxim Integrated Products, Inc. (2008). Software Methods to Achieve Robust 1 Wire® Communication in iButton® Applications. iButton Application Notes. https://www.maximintegrated.com/en/design/technical-documents/app-notes/1/159.html
