@@ -144,4 +144,4 @@ SHA and 1-Wire tagging utility classes.
 
 _Figure 8. OWAPI functions._  
 
-© Maxim Integrated Products, Inc. (2008). 1 Wire Software Resource Guide Device Description. AN155. https://www.maximintegrated.com/en/design/technical-documents/app-notes/1/155.html
+© Maxim Integrated Products, Inc. (2008). 1-Wire Software Resource Guide Device Description. AN155. https://www.maximintegrated.com/en/design/technical-documents/app-notes/1/155.html
