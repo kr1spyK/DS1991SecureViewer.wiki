@@ -1,5 +1,5 @@
 * [DS1991 Data Transfer](https://github.com/kr1spyK/DS1991SecureViewer/wiki/DS1991-Special-Functions-(iButtonStandards-CH.6)#b4-data-transfer)
 * [DS1991 Command Structure](https://github.com/kr1spyK/DS1991SecureViewer/wiki/DS1991-Special-Functions-%28iButtonStandards-CH.6%29/_edit#ds1991-command-structure-table-6-1)
 * [DS1991 Data Structure](https://github.com/kr1spyK/DS1991SecureViewer/wiki/iButton-Overview-(iButton-Standards-CH.2)#data-structure-ds1991-figure-2-3)
-* [1-Wire API for Java Overview](https://github.com/kr1spyK/DS1991SecureViewer/wiki/1-Wire-Software-Resource-Guide-Device-Description#1-wire-api-for-java-owapi-overview)
+* [1-Wire API for Java (OWAPI) Overview](https://github.com/kr1spyK/DS1991SecureViewer/wiki/1-Wire-Software-Resource-Guide-Device-Description#1-wire-api-for-java-owapi-overview)
 * [OneWireContainer02 Method summary](https://github.com/kr1spyK/DS1991SecureViewer/wiki/Class-OneWireContainer02#method-summary)
